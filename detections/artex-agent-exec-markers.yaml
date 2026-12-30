@@ -1,0 +1,17 @@
+id: artex-agent-exec-markers
+name: TH-ARTEX agent execution markers (exec wrapper / probe artifacts)
+description: >-
+  Distinctive on-host markers the ARTEX agent leaves when running commands through its
+  per-task execution wrapper (CipherCortex/StopARTEX, ThreatDefence): the ARTEX_EXEC_BASH
+  environment variable, the __artex-exec-drop argument and /artex-exec- temp directory,
+  artex-probe- test filenames, and the .artex_id marker file. These name ARTEX explicitly
+  and should be near-zero FP. EXCLUDE your own authorised pentest/red-team infrastructure
+  (e.g. CAIT) before activating, as sanctioned ARTEX-family or probe tooling would match.
+severity: High
+status: Draft
+expirationMode: Permanent
+queryType: events
+queryLang: "2.0"
+s1ql: '(event.type = "Process Creation" and tgt.process.cmdline contains:anycase ("ARTEX_EXEC_BASH","__artex-exec-drop","/artex-exec-","artex-probe-")) or (event.type = "File Creation" and (tgt.file.path contains:anycase "artex-probe-" or tgt.file.path contains:anycase ".artex_id"))'
+deletePolicy: Retain
+hideLogic: false

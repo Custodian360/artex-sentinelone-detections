@@ -1,0 +1,16 @@
+id: artex-payload-host-domains
+name: TH-ARTEX payload-host domain callback (DNS / cmdline)
+description: >-
+  Resolution of or reference to payload-staging hosts seen in ARTEX operator toolkits
+  (Cisco Talos, ThreatDefence): vietnam852.com (file/staging + Gh0st C2 on :8000),
+  zhzy999.net (sec.exe / microsoft.exe payloads), jiancai008.com (mirror of the same
+  /test/ payloads). Dot-anchored so apex and subdomains match but unrelated names do not.
+  Reputation domains age out; review and retire as the campaign subsides. Draft to soak.
+severity: High
+status: Draft
+expirationMode: Permanent
+queryType: events
+queryLang: "2.0"
+s1ql: '(event.type = "DNS Resolved" and (event.dns.request in:anycase ("vietnam852.com","zhzy999.net","jiancai008.com") or event.dns.request contains:anycase (".vietnam852.com",".zhzy999.net",".jiancai008.com"))) or (event.type = "Process Creation" and tgt.process.cmdline contains:anycase ("vietnam852.com","zhzy999.net","jiancai008.com"))'
+deletePolicy: Retain
+hideLogic: false

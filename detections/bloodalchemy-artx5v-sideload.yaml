@@ -1,0 +1,18 @@
+id: bloodalchemy-artx5v-sideload
+name: TH-ARTEX BLOODALCHEMY (VAPOR PANDA) working folder / svchost masquerade
+description: >-
+  BLOODALCHEMY loader activity tied to VAPOR PANDA's ARTEX-scaled campaign (CrowdStrike,
+  CipherCortex/StopARTEX): the working folder C:\ProgramData\artx5v\, and a renamed
+  svchost.exe executing from outside System32/SysWOW64 (a GameHook binary that sideloads
+  BLOODALCHEMY). NOTE: the loader/payload file names graphics-hook-filter64.dll and
+  graphics-hook_config.bin are also legitimate OBS Studio files, so they are matched ONLY
+  inside the artx5v folder (via the path branch) to avoid OBS false positives. The
+  svchost-outside-System32 branch can FP on some installers; keep Draft and allow-list.
+severity: High
+status: Draft
+expirationMode: Permanent
+queryType: events
+queryLang: "2.0"
+s1ql: '(event.type = "File Creation" and tgt.file.path contains:anycase "programdata\artx5v") or (event.type = "Process Creation" and tgt.process.name contains:anycase "svchost.exe" and not (tgt.process.image.path contains:anycase "\windows\system32\" or tgt.process.image.path contains:anycase "\windows\syswow64\"))'
+deletePolicy: Retain
+hideLogic: false

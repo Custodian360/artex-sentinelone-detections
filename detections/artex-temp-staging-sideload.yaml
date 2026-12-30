@@ -1,0 +1,16 @@
+id: artex-temp-staging-sideload
+name: TH-ARTEX NemesIIS Temp staging DLL sideload (zoom.exe / WINMM.dll)
+description: >-
+  Defense-impairment stage of the NemesIIS/ARTEX chain (N-able): a genuine signed
+  zoom.exe is dropped into a random staging folder C:\Windows\Temp\W<digits>\ alongside
+  an unsigned WINMM.dll, then run with a hidden window so the planted DLL sideloads and
+  disables security tooling. Detected by PATH, not hash (the zoom.exe is legitimately
+  signed). zoom.exe never legitimately executes from under C:\Windows\Temp. Draft to soak.
+severity: High
+status: Draft
+expirationMode: Permanent
+queryType: events
+queryLang: "2.0"
+s1ql: '(event.type = "Process Creation" and tgt.process.name contains:anycase "zoom.exe" and tgt.process.image.path contains:anycase "\windows\temp\") or (event.type = "File Creation" and tgt.file.path contains:anycase "\windows\temp\" and (tgt.file.path contains:anycase "zoom.exe" or tgt.file.path contains:anycase "winmm.dll"))'
+deletePolicy: Retain
+hideLogic: false

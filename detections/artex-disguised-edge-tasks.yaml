@@ -1,0 +1,17 @@
+id: artex-disguised-edge-tasks
+name: TH-ARTEX scheduled task disguised as Microsoft Edge update
+description: >-
+  Scheduled tasks that impersonate the Microsoft Edge updater but carry the specific
+  malicious GUIDs reported for the ARTEX toolkit (ThreatDefence, CipherCortex/StopARTEX):
+  MicrosoftEdgeUpdateTaskMachineUA{CEC15D9B-F4BB-446A-B6E1-C61E74B016A2} (dropper) and
+  MicrosoftEdgeUpdateTaskMachineCore{4C33CE3F-7722-4257-AF83-351A4911C159} (SQL Server
+  stage). The legitimate Edge updater uses DIFFERENT per-install GUIDs, so matching these
+  exact GUIDs is high-signal. Draft to soak.
+severity: High
+status: Draft
+expirationMode: Permanent
+queryType: events
+queryLang: "2.0"
+s1ql: 'event.type = "Process Creation" and tgt.process.cmdline contains:anycase ("{CEC15D9B-F4BB-446A-B6E1-C61E74B016A2}","{4C33CE3F-7722-4257-AF83-351A4911C159}")'
+deletePolicy: Retain
+hideLogic: false

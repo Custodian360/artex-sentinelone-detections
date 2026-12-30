@@ -1,0 +1,19 @@
+id: artex-p5-nemesiis-persistence
+name: TH-ARTEX NemesIIS ARTEX-P5 loader persistence
+description: >-
+  Persistence set by the ARTEX "P5" loader seen in NemesIIS (CVE-2026-142748) IIS
+  intrusions: scheduled tasks WinComponent (logon) and WinWatchdog (every 5 minutes),
+  a WinComponent.lnk Startup shortcut, the C:\ProgramData\winsvc.exe implant
+  (a Go RAT), and the loader's own ARTEX-P5- status markers (ARTEX-P5-RUN|...|OK,
+  ARTEX-P5-DONE, ARTEX-P5-NET, ARTEX-P5-END). Public sources: N-able, Sophos,
+  CipherCortex/StopARTEX. The generic "WinUpdate" task name is intentionally NOT
+  matched (collides with legitimate Windows Update). Draft to soak; exclude your own
+  admin/EDR tooling before activating.
+severity: High
+status: Draft
+expirationMode: Permanent
+queryType: events
+queryLang: "2.0"
+s1ql: '(event.type = "Process Creation" and ((tgt.process.name contains:anycase "schtasks.exe" and tgt.process.cmdline contains:anycase ("WinComponent","WinWatchdog")) or tgt.process.cmdline contains:anycase "ARTEX-P5-")) or (event.type = "File Creation" and (tgt.file.path contains:anycase "programdata\winsvc.exe" or tgt.file.path contains:anycase "WinComponent.lnk"))'
+deletePolicy: Retain
+hideLogic: false
