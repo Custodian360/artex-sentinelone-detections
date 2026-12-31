@@ -1,0 +1,24 @@
+id: artex-operator-workspace-webshells
+name: TH-ARTEX operator workspace artifacts + IIS/web shells
+description: >-
+  On-host artifacts of ARTEX operator / staging infrastructure and the web shells ARTEX
+  agents plant on victims, consolidated from the CipherCortex artex-iocs feed (public threat
+  intel; sources incl. SOCRadar "ARTEX Agents Against U.S. Government Networks", Etugen,
+  Lupovis, Security Joes, chainstack). Two families:
+  (1) OPERATOR / STAGING host paths — the ARTEX working tree /opt/ARTEX/, the
+  /artex_data/ and /artex_skills/ directories, and the artx-ngx Linux persistence
+  (/etc/cron.d/artx-ngx, /usr/local/bin/artx-ngx-chisel, /etc/artx-ngx-node.sh). Finding
+  these means the host is ARTEX infrastructure (operator, relay or staging box).
+  (2) WEB SHELLS dropped on victims — the SOCRadar US-gov set artx877.aspx / artx877s.aspx /
+  artx877v.ashx, artex_sh.aspx, artex_p2.aspx, artex_t.aspx, artexfa08e2e1.aspx, the
+  artexrune8437f3 malicious WordPress plugin, zzartx0000.php, and the misspelled
+  opt/websehll2/artex.php. Distinctive filenames, near-zero FP. EXCLUDE your own authorised
+  red-team / staging infrastructure (e.g. CAIT) before activating. Draft to soak.
+severity: High
+status: Draft
+expirationMode: Permanent
+queryType: events
+queryLang: "2.0"
+s1ql: '(event.type = "File Creation" and tgt.file.path contains:anycase ("/opt/ARTEX/","/artex_data/","/artex_skills/","/etc/cron.d/artx-ngx","artx-ngx-chisel","artx-ngx-node","artx877.aspx","artx877s.aspx","artx877v.ashx","artex_sh.aspx","artex_p2.aspx","artex_t.aspx","artexfa08e2e1.aspx","artexrune8437f3","zzartx0000.php","websehll2")) or (event.type = "Process Creation" and tgt.process.cmdline contains:anycase ("/opt/ARTEX/","/artex_data/","/artex_skills/","artx-ngx-chisel","artexrune8437f3"))'
+deletePolicy: Retain
+hideLogic: false

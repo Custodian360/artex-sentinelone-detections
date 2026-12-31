@@ -1,16 +1,28 @@
 id: artex-payload-host-domains
-name: TH-ARTEX payload-host domain callback (DNS / cmdline)
+name: TH-ARTEX payload-host / C2 domain callback (DNS / cmdline)
 description: >-
-  Resolution of or reference to payload-staging hosts seen in ARTEX operator toolkits
-  (Cisco Talos, ThreatDefence): vietnam852.com (file/staging + Gh0st C2 on :8000),
-  zhzy999.net (sec.exe / microsoft.exe payloads), jiancai008.com (mirror of the same
-  /test/ payloads). Dot-anchored so apex and subdomains match but unrelated names do not.
-  Reputation domains age out; review and retire as the campaign subsides. Draft to soak.
+  Resolution of or reference to ARTEX payload-staging and C2 domains. Original three from
+  the earlier operator toolkits (Cisco Talos, ThreatDefence): vietnam852.com (file/staging +
+  Gh0st C2 on :8000), zhzy999.net (sec.exe / microsoft.exe payloads), jiancai008.com (mirror
+  of the same /test/ payloads). The rest are confirmed/high-confidence ARTEX C2 or payload
+  infrastructure consolidated from the CipherCortex artex-iocs feed (public threat intel):
+  xcai.pro (FBI FLASH-20261113-001; CrowdStrike/SentinelOne), nginxmysql.com /
+  sqlserver-sqlite.com / ddduuuppp.com (CrowdStrike/Darktrace), darkrelay.stream (Security
+  Joes operator C2), the Eye-Security ARTEX set (artex.lol, artex.noog2infra.site,
+  artex.ok7777.eu.cc, artex.tokena2b.top), bloonspace.com (NVISO), euploading.com /
+  roomsranked.com (NYDFS/SOCRadar), fofoapi.com (SentinelOne), fldubai.com (Dosu),
+  vip.aipro.love (JFrog), panel.daruonmarket.com (norforge). Dot-anchored so apex and
+  subdomains match but unrelated names do not; the two host-specific entries
+  (vip.aipro.love, panel.daruonmarket.com) are matched exactly to avoid flagging their apex.
+  DELIBERATELY EXCLUDED as too generic / shared and FP-prone (would flag your own authorised
+  OOB testing incl. CAIT): *.dnslog.cn, *.oast.pro, *.nip.io, *.sslip.io, *.trycloudflare.com
+  OOB-callback domains, and the us.1024proxy.io residential proxy. Reputation domains age
+  out; review and retire as the campaign subsides. Draft to soak.
 severity: High
 status: Draft
 expirationMode: Permanent
 queryType: events
 queryLang: "2.0"
-s1ql: '(event.type = "DNS Resolved" and (event.dns.request in:anycase ("vietnam852.com","zhzy999.net","jiancai008.com") or event.dns.request contains:anycase (".vietnam852.com",".zhzy999.net",".jiancai008.com"))) or (event.type = "Process Creation" and tgt.process.cmdline contains:anycase ("vietnam852.com","zhzy999.net","jiancai008.com"))'
+s1ql: '(event.type = "DNS Resolved" and (event.dns.request in:anycase ("vietnam852.com","zhzy999.net","jiancai008.com","xcai.pro","nginxmysql.com","sqlserver-sqlite.com","ddduuuppp.com","darkrelay.stream","artex.lol","artex.noog2infra.site","artex.ok7777.eu.cc","artex.tokena2b.top","bloonspace.com","euploading.com","roomsranked.com","fofoapi.com","fldubai.com","vip.aipro.love","panel.daruonmarket.com") or event.dns.request contains:anycase (".vietnam852.com",".zhzy999.net",".jiancai008.com",".xcai.pro",".nginxmysql.com",".sqlserver-sqlite.com",".ddduuuppp.com",".darkrelay.stream",".artex.lol",".artex.noog2infra.site",".artex.ok7777.eu.cc",".artex.tokena2b.top",".bloonspace.com",".euploading.com",".roomsranked.com",".fofoapi.com",".fldubai.com"))) or (event.type = "Process Creation" and tgt.process.cmdline contains:anycase ("vietnam852.com","zhzy999.net","jiancai008.com","xcai.pro","nginxmysql.com","sqlserver-sqlite.com","ddduuuppp.com","darkrelay.stream","artex.lol","artex.noog2infra.site","artex.ok7777.eu.cc","artex.tokena2b.top","bloonspace.com","euploading.com","roomsranked.com","fofoapi.com","fldubai.com","vip.aipro.love","panel.daruonmarket.com"))'
 deletePolicy: Retain
 hideLogic: false
