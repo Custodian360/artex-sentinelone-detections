@@ -14,7 +14,7 @@ Maintained by [Custodian360](https://custodian360.com).
 
 ## What's here
 
-Seven host-based rules written as SentinelOne Custom Detection / STAR rules in S1QL 2.0,
+Eight host-based rules written as SentinelOne Custom Detection / STAR rules in S1QL 2.0,
 targeting on-host markers (process creation, file creation, DNS) rather than network
 signatures alone. Each rule is a self-contained YAML file under [`detections/`](detections/).
 
@@ -23,10 +23,11 @@ signatures alone. Each rule is a self-contained YAML file under [`detections/`](
 | [`artex-agent-exec-markers`](detections/artex-agent-exec-markers.yaml) | The ARTEX agent's per-task execution-wrapper artifacts: `ARTEX_EXEC_BASH`, `__artex-exec-drop`, `/artex-exec-`, `artex-probe-` test files, the `.artex_id` marker. |
 | [`artex-disguised-edge-tasks`](detections/artex-disguised-edge-tasks.yaml) | Scheduled tasks impersonating the Microsoft Edge updater but carrying the specific malicious GUIDs (dropper + SQL Server stage). |
 | [`artex-p5-nemesiis-persistence`](detections/artex-p5-nemesiis-persistence.yaml) | NemesIIS (CVE-2026-142748) **ARTEX-P5** loader persistence: `WinComponent`/`WinWatchdog` tasks, `WinComponent.lnk`, `winsvc.exe` implant, `ARTEX-P5-*` status markers. |
-| [`artex-payload-host-domains`](detections/artex-payload-host-domains.yaml) | Resolution of / reference to payload-staging hosts: `vietnam852.com`, `zhzy999.net`, `jiancai008.com`. |
+| [`artex-payload-host-domains`](detections/artex-payload-host-domains.yaml) | Resolution of / reference to ~19 confirmed ARTEX C2 / payload domains (`xcai.pro` (FBI FLASH), `nginxmysql.com`, `darkrelay.stream`, the `artex.*` set, …); OOB/shared domains deliberately excluded. |
 | [`artex-temp-staging-sideload`](detections/artex-temp-staging-sideload.yaml) | NemesIIS defense-impairment stage: signed `zoom.exe` + unsigned `WINMM.dll` sideload from `C:\Windows\Temp\`. |
 | [`bloodalchemy-artx5v-sideload`](detections/bloodalchemy-artx5v-sideload.yaml) | BLOODALCHEMY (VAPOR PANDA) loader: the `C:\ProgramData\artx5v\` working folder and a renamed `svchost.exe` outside System32/SysWOW64. |
 | [`zz9911-credential-stealer`](detections/zz9911-credential-stealer.yaml) | The `zz9911` / "DEUTZ SerDia" DPAPI / VPN-config credential collector family and its `zz9911probe` staging folder and `/zz9911b/` endpoints. |
+| [`artex-operator-workspace-webshells`](detections/artex-operator-workspace-webshells.yaml) | ARTEX operator/staging host artifacts (`/opt/ARTEX/`, `/artex_data/`, `/artex_skills/`, `artx-ngx` persistence) + the IIS/web shells agents plant (`artx877*.aspx`, `artexrune8437f3` WP plugin, …). |
 
 Each YAML carries its own `description`, `severity`, MITRE context in prose, and a note on
 expected false positives.
@@ -69,8 +70,16 @@ telemetry before promoting it to Active.
 
 Indicators are drawn from public reporting on ARTEX and associated campaigns, including
 CipherCortex / stopartex.com, ThreatDefence, Cisco Talos, N-able, Sophos, and CrowdStrike,
-plus the NemesIIS (CVE-2026-142748) advisories. Per-indicator attribution is noted in each
-rule's `description`.
+plus the NemesIIS (CVE-2026-142748) advisories. The host-marker and domain refresh is
+consolidated from the daily [`CipherCortex/artex-iocs`](https://github.com/CipherCortex/artex-iocs)
+feed (which aggregates FBI FLASH-20261113-001, SentinelOne, Unit 42, Microsoft, SOCRadar,
+Eye Security, Security Joes, VulnCheck, Etugen, Lupovis, NVISO, JFrog, BI.ZONE and others).
+Per-indicator attribution is noted in each rule's `description`.
+
+> **Scope note.** This repo stays a curated set of *host-behavioural* S1QL rules. The feed's
+> bulk IP / hash / host indicators (thousands, rotating) are better consumed as a SentinelOne
+> watchlist synced from the feed than hard-coded here; ARTEX user-agents and HTTP headers are
+> proxy-layer and belong in the network-SIEM packs at stopartex.com, not in host EDR rules.
 
 ## Contributing
 

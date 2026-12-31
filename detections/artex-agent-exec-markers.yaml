@@ -4,7 +4,12 @@ description: >-
   Distinctive on-host markers the ARTEX agent leaves when running commands through its
   per-task execution wrapper (CipherCortex/StopARTEX, ThreatDefence): the ARTEX_EXEC_BASH
   environment variable, the __artex-exec-drop argument and /artex-exec- temp directory,
-  artex-probe- test filenames, and the .artex_id marker file. These name ARTEX explicitly
+  artex-probe- test filenames, and the .artex_id marker file. Extended from the CipherCortex
+  artex-iocs feed (public threat intel) with further stable, distinctive exec/probe/persist
+  markers: ARTEX_WRITE_PROBE, ARTEXSHELL_OK, ARTX_PERSIST_OK, artex_backdoor, ARTEX_JWT_KEY_DIR,
+  ARTEX_PG_DSN, the SSH-2.0-ARTEX_probe client banner, and the artex-proof / artex-verify
+  markers. Bare "artex"/"artx" and per-run rotating markers (artex-i<digits>, VRFY<digits>)
+  are deliberately NOT matched (too generic / they rotate). These name ARTEX explicitly
   and should be near-zero FP. EXCLUDE your own authorised pentest/red-team infrastructure
   (e.g. CAIT) before activating, as sanctioned ARTEX-family or probe tooling would match.
 severity: High
@@ -12,6 +17,6 @@ status: Draft
 expirationMode: Permanent
 queryType: events
 queryLang: "2.0"
-s1ql: '(event.type = "Process Creation" and tgt.process.cmdline contains:anycase ("ARTEX_EXEC_BASH","__artex-exec-drop","/artex-exec-","artex-probe-")) or (event.type = "File Creation" and (tgt.file.path contains:anycase "artex-probe-" or tgt.file.path contains:anycase ".artex_id"))'
+s1ql: '(event.type = "Process Creation" and tgt.process.cmdline contains:anycase ("ARTEX_EXEC_BASH","__artex-exec-drop","/artex-exec-","artex-probe-","ARTEX_WRITE_PROBE","ARTEXSHELL_OK","ARTX_PERSIST_OK","artex_backdoor","ARTEX_JWT_KEY_DIR","ARTEX_PG_DSN","SSH-2.0-ARTEX_probe","artex-proof","artex-verify")) or (event.type = "File Creation" and (tgt.file.path contains:anycase "artex-probe-" or tgt.file.path contains:anycase ".artex_id"))'
 deletePolicy: Retain
 hideLogic: false

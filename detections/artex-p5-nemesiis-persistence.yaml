@@ -6,14 +6,19 @@ description: >-
   a WinComponent.lnk Startup shortcut, the C:\ProgramData\winsvc.exe implant
   (a Go RAT), and the loader's own ARTEX-P5- status markers (ARTEX-P5-RUN|...|OK,
   ARTEX-P5-DONE, ARTEX-P5-NET, ARTEX-P5-END). Public sources: N-able, Sophos,
-  CipherCortex/StopARTEX. The generic "WinUpdate" task name is intentionally NOT
-  matched (collides with legitimate Windows Update). Draft to soak; exclude your own
+  CipherCortex/StopARTEX. Extended from the CipherCortex artex-iocs feed with the NemesIIS
+  operator exec script nemesiis_exec.py and the NEMESIIS-END completion marker. The generic
+  "WinUpdate" task name is intentionally NOT matched (collides with legitimate Windows
+  Update); likewise the suspected (BI.ZONE, lead-only) OneDrive-impersonating tasks
+  OneDriveSyncCore / OneDriveSyncLogon and the %ProgramData%\OneDriveSyncCore\ path are
+  noted but NOT matched here, as they collide with legitimate OneDrive — pair them with a
+  second signal if you choose to hunt them. Draft to soak; exclude your own
   admin/EDR tooling before activating.
 severity: High
 status: Draft
 expirationMode: Permanent
 queryType: events
 queryLang: "2.0"
-s1ql: '(event.type = "Process Creation" and ((tgt.process.name contains:anycase "schtasks.exe" and tgt.process.cmdline contains:anycase ("WinComponent","WinWatchdog")) or tgt.process.cmdline contains:anycase "ARTEX-P5-")) or (event.type = "File Creation" and (tgt.file.path contains:anycase "programdata\winsvc.exe" or tgt.file.path contains:anycase "WinComponent.lnk"))'
+s1ql: '(event.type = "Process Creation" and ((tgt.process.name contains:anycase "schtasks.exe" and tgt.process.cmdline contains:anycase ("WinComponent","WinWatchdog")) or tgt.process.cmdline contains:anycase ("ARTEX-P5-","NEMESIIS-END","nemesiis_exec.py"))) or (event.type = "File Creation" and (tgt.file.path contains:anycase "programdata\winsvc.exe" or tgt.file.path contains:anycase "WinComponent.lnk" or tgt.file.path contains:anycase "nemesiis_exec.py"))'
 deletePolicy: Retain
 hideLogic: false
